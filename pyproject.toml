@@ -1,0 +1,27 @@
+[project]
+name = "efatura-denetim"
+version = "0.1.0"
+description = "UBL-TR e-fatura dosyalarında hesap, kimlik ve mükerrer kayıt denetimi"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["defusedxml>=0.7.1"]
+
+[project.scripts]
+efatura-denetim = "efatura_denetim.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
