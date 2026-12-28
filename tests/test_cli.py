@@ -110,4 +110,4 @@ def test_samples_in_the_repository(capsys):
         "KIMLIK_NO",
         "MUKERRER",
     ]
-    assert "4 fatura okundu, 3 tanesinde 4 hata, 0 uyarı var." in output
+    assert "4 fatura okundu, 3 tanesinde 4 hata var." in output
