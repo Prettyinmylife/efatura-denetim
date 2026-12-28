@@ -125,13 +125,13 @@ function slip(findings) {
   const { dosya, fatura_no } = findings[0]
   const head = element('div', element('h3', fatura_no || 'Numarasız fatura'), element('span', dosya))
   head.className = 'slip-head'
-  const rows = findings.map(({ kural, aciklama }) => {
+  const rows = findings.map(({ onem, kural, aciklama }) => {
     const row = element('div', element('dt', RULE_NAMES[kural] ?? kural), element('dd', ...corrected(aciklama)))
-    row.className = 'finding'
+    row.className = onem === 'HATA' ? 'finding' : 'finding finding-warning'
     return row
   })
   const article = element('article', head, element('dl', ...rows))
-  article.className = findings.some(({ onem }) => onem === 'HATA') ? 'slip' : 'slip slip-warning'
+  article.className = 'slip'
   return article
 }
 
@@ -147,7 +147,7 @@ function corrected(message) {
 function unreadable(files) {
   const list = element('ul', ...files.map((text) => element('li', text)))
   const box = element('div', list)
-  box.className = 'slip slip-plain'
+  box.className = 'slip'
   const section = element('section', element('h2', 'Okunamayan dosyalar'), box)
   section.className = 'after slips'
   return section
