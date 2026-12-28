@@ -14,18 +14,17 @@
   unicode-range: U+0-FF, U+131, U+152-153, U+2000-206F, U+2212;
 }
 
-/* Colours of a carbon-copy invoice book: white original, pink and yellow copies. */
+/* Dark on screen, light on paper. */
 :root {
-  color-scheme: light dark;
-  --desk: light-dark(#e8eae6, #141513);
-  --sheet: light-dark(#ffffff, #1f211e);
-  --ink: light-dark(#1b1d1a, #e9ebe5);
-  --soft: light-dark(#5c6059, #a3a89d);
-  --line: light-dark(#cbcfc6, #383b35);
-  --pink: light-dark(#fadbdf, #43242b);
-  --pink-ink: light-dark(#8c1c2f, #ffb9c4);
-  --yellow: light-dark(#f7edb4, #3b3518);
-  --yellow-ink: light-dark(#665000, #efda84);
+  color-scheme: dark;
+  --desk: light-dark(#ffffff, #0a0a0b);
+  --sheet: light-dark(#f4f4f5, #131315);
+  --copy: light-dark(#e4e4e7, #1d1d20);
+  --ink: light-dark(#111113, #ececee);
+  --soft: light-dark(#55555c, #929299);
+  --line: light-dark(#cfcfd4, #29292d);
+  --error: light-dark(#b3131f, #ea5560);
+  --warning: light-dark(#7a5b00, #c9a24b);
   font-family: Archivo, sans-serif;
   font-size: 16px;
   line-height: 1.5;
@@ -82,7 +81,7 @@ button {
   min-height: 44px;
   padding: 0 18px;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 2px;
   font: inherit;
   font-weight: 550;
   color: inherit;
@@ -114,23 +113,26 @@ h2:focus {
   outline: none;
 }
 
-/* A sheet lying on its pink and yellow copies */
+/* A sheet lying on its copies */
 .drop {
   margin: 32px 10px 48px 0;
   padding: 32px clamp(20px, 5vw, 40px);
-  border-radius: 3px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
   background: var(--sheet);
   box-shadow:
-    5px 5px 0 var(--pink),
-    10px 10px 0 var(--yellow);
+    5px 5px 0 -1px var(--desk),
+    5px 5px 0 var(--line),
+    10px 10px 0 -1px var(--desk),
+    10px 10px 0 var(--copy);
   transition: translate 120ms;
 }
 
 .drop-over {
   translate: 5px 5px;
   box-shadow:
-    0 0 0 2px var(--ink),
-    5px 5px 0 var(--yellow);
+    0 0 0 1px var(--ink),
+    5px 5px 0 var(--line);
 }
 
 .drop-title {
@@ -176,18 +178,8 @@ h2:focus {
 
 .slip {
   padding: 16px 20px 18px;
-  border-radius: 3px;
-  color: var(--pink-ink);
-  background: var(--pink);
-}
-
-.slip-warning {
-  color: var(--yellow-ink);
-  background: var(--yellow);
-}
-
-.slip-plain {
-  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 2px;
   background: var(--sheet);
 }
 
@@ -206,6 +198,7 @@ h2:focus {
 }
 
 .slip-head span {
+  color: var(--soft);
   overflow-wrap: anywhere;
 }
 
@@ -214,12 +207,17 @@ h2:focus {
   grid-template-columns: 11rem 1fr;
   gap: 0 16px;
   padding: 6px 0;
-  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
 
 .finding dt {
   font-weight: 550;
+  color: var(--error);
+}
+
+.finding-warning dt {
+  color: var(--warning);
 }
 
 .finding dd {
@@ -227,7 +225,8 @@ h2:focus {
 }
 
 .wrong {
-  text-decoration-thickness: 2px;
+  color: var(--soft);
+  text-decoration: line-through 2px var(--error);
 }
 
 .after {
@@ -242,7 +241,8 @@ h2:focus {
 .table {
   margin-top: 12px;
   padding: 6px 20px 10px;
-  border-radius: 3px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
   background: var(--sheet);
   overflow-x: auto;
 }
@@ -292,6 +292,18 @@ footer a {
 
   .finding {
     grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .drop,
+  .summary button,
+  footer {
+    display: none;
   }
 }
 
