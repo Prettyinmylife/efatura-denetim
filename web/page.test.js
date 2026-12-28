@@ -29,7 +29,7 @@ test('finds in the samples what the command line finds', () => {
     ],
   )
   assert.deepEqual(kdv, [{ ay: '2026-03', oran: '20', matrah: '1590.00', vergi: '318.00' }])
-  assert.match(cumle, /^4 fatura okundu, 3 tanesinde 4 hata/)
+  assert.equal(cumle, '4 fatura okundu, 3 tanesinde 4 hata var.')
 })
 
 test('gives the findings as a CSV that Excel opens', () => {

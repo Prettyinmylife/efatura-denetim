@@ -29,10 +29,9 @@ class Audit:
     def summary(self) -> str:
         if not self.findings:
             return f"{len(self.invoices)} fatura okundu, sorun bulunmadı."
-        return (
-            f"{len(self.invoices)} fatura okundu, {self.flawed} tanesinde "
-            f"{self.errors} hata, {self.warnings} uyarı var."
-        )
+        counts = [(self.errors, "hata"), (self.warnings, "uyarı")]
+        found = ", ".join(f"{count} {name}" for count, name in counts if count)
+        return f"{len(self.invoices)} fatura okundu, {self.flawed} tanesinde {found} var."
 
 
 def audit(items: Iterable[Invoice | UnreadableFile]) -> Audit:
