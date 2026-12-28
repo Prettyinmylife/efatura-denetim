@@ -64,9 +64,10 @@ def test_text_from_an_invoice_cannot_become_a_formula(tmp_path):
     assert ";'=1+1;" in report.read_text(encoding="utf-8-sig")
 
 
-def test_warnings_alone_do_not_fail(tmp_path):
+def test_warnings_alone_do_not_fail(tmp_path, capsys):
     write(tmp_path, "a.xml", number="ABC2025000000001")
     assert main([str(tmp_path)]) == 0
+    assert "1 fatura okundu, 1 tanesinde 1 uyarı var." in capsys.readouterr().out
 
 
 def test_nothing_to_check(tmp_path, capsys):

@@ -27,7 +27,7 @@ ORN2026000000001  ornekler/kopya.xml
 Ay          KDV         Matrah (TL)        Vergi (TL)
 2026-03     %20            1.590,00            318,00
 
-4 fatura okundu, 3 tanesinde 4 hata, 0 uyarı var.
+4 fatura okundu, 3 tanesinde 4 hata var.
 ```
 
 ## Tarayıcıda
