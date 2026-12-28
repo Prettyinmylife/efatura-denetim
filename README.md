@@ -39,6 +39,7 @@ pip install git+https://github.com/Prettyinmylife/efatura-denetim
 efatura-denetim fatura.xml                 tek dosya
 efatura-denetim mart/ nisan.zip            klasörler ve ZIP arşivleri, alt klasörlerle birlikte
 efatura-denetim mart/ --csv bulgular.csv   bulguları Excel'de açılacak biçimde kaydet
+efatura-denetim mart/ --json rapor.json    sonucu başka bir programa aktarmak için kaydet
 efatura-denetim mart/ --kdv                oranlara göre aylık KDV toplamı
 ```
 

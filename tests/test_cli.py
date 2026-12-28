@@ -1,3 +1,4 @@
+import json
 from decimal import Decimal
 from pathlib import Path
 from xml.etree.ElementTree import fromstring
@@ -27,6 +28,33 @@ def test_errors_set_the_exit_code_and_reach_the_csv(tmp_path, capsys):
     header, row = report.read_text(encoding="utf-8-sig").splitlines()
     assert header == "dosya;fatura_no;onem;kural;aciklama"
     assert "ABC2026000000001;HATA;ODENECEK_TUTAR;120,00 olmalı, 121,00 yazılmış" in row
+
+
+def test_json_has_the_findings_unreadable_files_and_exact_amounts(tmp_path):
+    write(tmp_path, "a.xml", payable="121.00")
+    (tmp_path / "b.xml").write_text("<Invoice>", encoding="utf-8")
+    report = tmp_path / "rapor.json"
+    assert main([str(tmp_path), "--json", str(report)]) == 1
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["ozet"] == {"fatura": 1, "hata": 1, "uyari": 0}
+    assert data["bulgular"] == [
+        {
+            "dosya": str(tmp_path / "a.xml"),
+            "fatura_no": "ABC2026000000001",
+            "onem": "HATA",
+            "kural": "ODENECEK_TUTAR",
+            "aciklama": "120,00 olmalı, 121,00 yazılmış",
+        }
+    ]
+    assert len(data["okunamayan"]) == 1 and "b.xml" in data["okunamayan"][0]
+    assert data["kdv"] == [{"ay": "2026-03", "oran": "20", "matrah": "100.00", "vergi": "20.00"}]
+
+
+def test_json_is_written_even_when_nothing_could_be_read(tmp_path):
+    (tmp_path / "a.xml").write_text("<Invoice>", encoding="utf-8")
+    report = tmp_path / "rapor.json"
+    assert main([str(tmp_path), "--json", str(report)]) == 2
+    assert json.loads(report.read_text(encoding="utf-8"))["ozet"]["fatura"] == 0
 
 
 def test_text_from_an_invoice_cannot_become_a_formula(tmp_path):

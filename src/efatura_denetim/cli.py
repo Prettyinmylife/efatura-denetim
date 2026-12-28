@@ -2,9 +2,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from .reader import UnreadableFile, read_all
-from .report import findings_text, vat_summary_text, write_csv
-from .rules import ERROR, check_invoice, find_duplicates
+from .audit import audit
+from .reader import read_all
+from .report import findings_text, vat_summary_text, write_csv, write_json
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -15,6 +15,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("yol", nargs="+", type=Path, help="XML dosyası, ZIP arşivi ya da klasör")
     parser.add_argument("--csv", type=Path, metavar="DOSYA", help="bulguları Excel'de açılan bir CSV'ye yaz")
+    parser.add_argument("--json", type=Path, metavar="DOSYA", help="sonucu başka programlar için JSON olarak yaz")
     parser.add_argument("--kdv", action="store_true", help="aylık KDV özetini de göster")
     args = parser.parse_args(argv)
 
@@ -26,24 +27,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Bulunamadı: {', '.join(map(str, missing))}", file=sys.stderr)
         return 2
 
-    invoices, unreadable = [], []
-    for item in read_all(args.yol):
-        (unreadable if isinstance(item, UnreadableFile) else invoices).append(item)
-    for error in unreadable:
+    result = audit(read_all(args.yol))
+    for error in result.unreadable:
         print(f"Okunamadı: {error}", file=sys.stderr)
-    if not invoices:
+    if args.json:
+        write_json(result, args.json)
+    if not result.invoices:
         print("Denetlenecek fatura bulunamadı.", file=sys.stderr)
         return 2
 
-    findings = [finding for invoice in invoices for finding in check_invoice(invoice)] + find_duplicates(invoices)
-    if findings:
-        print(findings_text(findings), end="\n\n")
+    if result.findings:
+        print(findings_text(result.findings), end="\n\n")
     if args.kdv:
-        print(vat_summary_text(invoices), end="\n\n")
+        print(vat_summary_text(result.invoices), end="\n\n")
     if args.csv:
-        write_csv(findings, args.csv)
-
-    errors = sum(finding.severity == ERROR for finding in findings)
-    flawed = len({(finding.source, finding.invoice) for finding in findings})
-    print(f"{len(invoices)} fatura okundu, {flawed} tanesinde {errors} hata, {len(findings) - errors} uyarı var.")
-    return 1 if errors or unreadable else 0
+        write_csv(result.findings, args.csv)
+    print(result.summary())
+    return 1 if result.errors or result.unreadable else 0
