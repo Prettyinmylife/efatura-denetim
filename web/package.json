@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "uv run python build.py",
+    "start": "uv run python build.py --serve",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "6.0.1",
+    "pyodide": "314.0.8"
+  }
+}

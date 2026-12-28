@@ -1,7 +1,12 @@
 # efatura-denetim
 
 UBL-TR e-fatura ve e-arşiv faturalarındaki hesap hatalarını, yanlış kimlik numaralarını ve mükerrer
-kayıtları bulan komut satırı aracı.
+kayıtları bulan araç. Komut satırında ya da kurulum istemeden tarayıcıda çalışır.
+
+**[prettyinmylife.github.io/efatura-denetim](https://prettyinmylife.github.io/efatura-denetim/)** ·
+[örnek faturalarla aç](https://prettyinmylife.github.io/efatura-denetim/#ornek)
+
+![Tarayıcı sayfasında örnek faturaların denetim sonucu](docs/ekran.png)
 
 GİB'in şematron kuralları faturanın biçimine bakar: alan var mı, kod listede mi. Rakamların birbirini
 tutup tutmadığına bakmaz. Miktar × fiyatı yanlış, ödenecek tutarında iki rakamı yer değiştirmiş bir fatura
@@ -25,6 +30,14 @@ Ay          KDV         Matrah (TL)        Vergi (TL)
 4 fatura okundu, 3 tanesinde 4 hata, 0 uyarı var.
 ```
 
+## Tarayıcıda
+
+Sayfa komut satırındaki Python kodunun aynısını [Pyodide](https://pyodide.org) ile tarayıcının içinde
+çalıştırır; kurallar ikinci kez yazılmadı. İlk açılışta yaklaşık 6 MB iner.
+
+Faturalar bilgisayardan çıkmaz. Sayfanın içerik güvenlik politikası (CSP) kendi adresi dışına bağlantı kurmasına
+izin vermez; Pyodide ve yazı tipi de bu yüzden dışarıdan değil, aynı adresten gelir.
+
 ## Kurulum
 
 Python 3.11 veya üstü gerekir.
@@ -44,7 +57,7 @@ efatura-denetim mart/ --kdv                oranlara göre aylık KDV toplamı
 ```
 
 Çıkış kodu hata yoksa 0, hata ya da okunamayan dosya varsa 1, denetlenecek fatura yoksa 2.
-Faturalar bilgisayardan dışarı çıkmaz; araç hiçbir yere bağlanmaz.
+Araç hiçbir yere bağlanmaz.
 
 ## Neleri denetler
 
@@ -84,6 +97,15 @@ ediliyor. `tests/test_rules.py` içindeki `CORRECT` listesi bu durumları tutar.
 uv sync
 uv run pytest
 uv run ruff check .
+```
+
+Tarayıcı sayfası `web/` klasöründedir, Node gerekir:
+
+```
+cd web
+npm ci
+npm start          http://127.0.0.1:5201
+npm test           sayfanın kullandığı motoru örnek faturalarla dener
 ```
 
 ## Lisans
