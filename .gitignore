@@ -8,3 +8,4 @@ dist/
 # Gerçek faturalar ve raporlar repoya girmesin
 /faturalar/
 *.csv
+/rapor*.json

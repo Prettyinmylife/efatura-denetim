@@ -1,10 +1,12 @@
-"""Findings as text and CSV, and the monthly VAT summary."""
+"""Findings as text, CSV and JSON, and the monthly VAT summary."""
 
 import csv
+import json
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 
+from .audit import Audit
 from .reader import ZERO, Invoice
 from .rules import VAT, Finding, money
 
@@ -34,6 +36,26 @@ def write_csv(findings: list[Finding], path: Path) -> None:
 def _plain(value: str) -> str:
     """Text from an invoice must not run as a formula when the file is opened in Excel."""
     return f"'{value}" if value.startswith(("=", "+", "-", "@", "\t", "\r")) else value
+
+
+def as_data(result: Audit) -> dict:
+    """Amounts are written as text: a JSON number would be read back as a float and lose the kuruş."""
+    return {
+        "ozet": {"fatura": len(result.invoices), "hata": result.errors, "uyari": result.warnings},
+        "okunamayan": [str(error) for error in result.unreadable],
+        "bulgular": [
+            {"dosya": f.source, "fatura_no": f.invoice, "onem": f.severity, "kural": f.rule, "aciklama": f.message}
+            for f in result.findings
+        ],
+        "kdv": [
+            {"ay": month, "oran": f"{rate:f}", "matrah": f"{taxable:.2f}", "vergi": f"{amount:.2f}"}
+            for (month, rate), (taxable, amount) in vat_summary(result.invoices).items()
+        ],
+    }
+
+
+def write_json(result: Audit, path: Path) -> None:
+    path.write_text(json.dumps(as_data(result), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def vat_summary(invoices: list[Invoice]) -> dict[tuple[str, Decimal], tuple[Decimal, Decimal]]:
