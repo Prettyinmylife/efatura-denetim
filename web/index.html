@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <!-- The promise that invoices stay on the computer is kept by this line: the page can reach no other address. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>e-Fatura Denetim</title>
+    <meta
+      name="description"
+      content="UBL-TR e-faturalardaki hesap hatalarını, yanlış VKN'leri ve mükerrer kayıtları tarayıcında bulur."
+    />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>e-Fatura Denetim</h1>
+      <p>Tutarları birbirini tutmayan, VKN'si yanlış ya da iki kez kaydedilmiş faturaları bulur.</p>
+    </header>
+
+    <main>
+      <section id="drop" class="drop" aria-label="Fatura ekle">
+        <p class="drop-title">Faturalarını buraya bırak</p>
+        <p>XML, ZIP ya da klasör. Dosyalar bilgisayarından çıkmaz, denetim bu sayfada yapılır.</p>
+        <div class="actions">
+          <button id="choose" class="main-action">Dosya seç</button>
+          <button id="sample">Örnek faturalarla dene</button>
+        </div>
+        <input id="files" type="file" accept=".xml,.zip" multiple hidden />
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <div id="result"></div>
+    </main>
+
+    <footer>
+      <a href="https://github.com/Prettyinmylife/efatura-denetim#neleri-denetler">Neleri denetler</a>
+      <a href="https://github.com/Prettyinmylife/efatura-denetim">Kaynak kod</a>
+    </footer>
+  </body>
+</html>

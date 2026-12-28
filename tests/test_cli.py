@@ -17,7 +17,7 @@ def write(folder, name, **changes):
 def test_clean_folder(tmp_path, capsys):
     write(tmp_path, "a.xml")
     assert main([str(tmp_path)]) == 0
-    assert "1 fatura okundu, 0 tanesinde 0 hata" in capsys.readouterr().out
+    assert "1 fatura okundu, sorun bulunmadı." in capsys.readouterr().out
 
 
 def test_errors_set_the_exit_code_and_reach_the_csv(tmp_path, capsys):

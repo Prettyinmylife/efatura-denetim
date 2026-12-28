@@ -27,6 +27,8 @@ class Audit:
         return len({(finding.source, finding.invoice) for finding in self.findings})
 
     def summary(self) -> str:
+        if not self.findings:
+            return f"{len(self.invoices)} fatura okundu, sorun bulunmadı."
         return (
             f"{len(self.invoices)} fatura okundu, {self.flawed} tanesinde "
             f"{self.errors} hata, {self.warnings} uyarı var."

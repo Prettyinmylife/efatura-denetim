@@ -9,3 +9,5 @@ dist/
 /faturalar/
 *.csv
 /rapor*.json
+/site/
+node_modules/
